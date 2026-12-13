@@ -20,11 +20,19 @@
             </b-navbar-nav>
           </b-collapse>
 
-          <b-navbar-nav class="ml-auto">
+          <b-navbar-nav class="ml-auto flex-row align-items-center">
+            <b-button
+              size="sm"
+              variant="outline-info"
+              class="mr-2"
+              v-b-modal.settings-modal
+            >
+              ⚙ Settings / API Keys
+            </b-button>
             <b-collapse id="nav-collapse" is-nav>
               <b-navbar-nav>
                 <b-nav-item
-                  href="https://github.com/sundowndev/phoneinfoga"
+                  href="https://github.com/1ZachM/phoneinfogaZ1"
                   target="_blank"
                   >GitHub</b-nav-item
                 >
@@ -66,6 +74,8 @@
       </b-row>
     </b-container>
 
+    <SettingsModal />
+
     <b-navbar
       toggleable="lg"
       type="light"
@@ -78,7 +88,7 @@
           <b-collapse id="nav-collapse" is-nav>
             <b-navbar-nav>
               <b-nav-item
-                href="https://github.com/sundowndev/phoneinfoga/releases"
+                href="https://github.com/1ZachM/phoneinfogaZ1/releases"
                 target="_blank"
                 >{{ config.appName }} {{ version }}</b-nav-item
               >
@@ -102,10 +112,12 @@ import Vue from "vue";
 import { mapState } from "vuex";
 import config from "@/config";
 import axios, { AxiosResponse } from "axios";
+import SettingsModal from "@/components/SettingsModal.vue";
 
 type HealthResponse = { success: boolean; version: string; demo: boolean };
 
 export default Vue.extend({
+  components: { SettingsModal },
   data: () => ({ config, version: "", isDemo: false }),
   computed: {
     ...mapState(["number", "errors"]),
@@ -115,6 +127,13 @@ export default Vue.extend({
 
     this.version = res.data.version;
     this.isDemo = res.data.demo;
+  },
+  mounted() {
+    // Allow the Android host toolbar to open the in-app Settings modal directly
+    (window as unknown as Record<string, unknown>).openPhoneInfogaSettings =
+      () => {
+        this.$bvModal.show("settings-modal");
+      };
   },
 });
 </script>

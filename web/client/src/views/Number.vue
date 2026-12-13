@@ -1,8 +1,8 @@
 <template>
   <div>
     <b-card
-      v-if="isLookup || showInformations"
-      header="Informations"
+      v-if="isLookup || showInformation"
+      header="Information"
       class="mb-3 mt-3 text-center"
     >
       <b-list-group flush>
@@ -23,6 +23,7 @@
         :key="index"
         :name="scanner.name.charAt(0).toUpperCase() + scanner.name.slice(1)"
         :scanId="scanner.name"
+        :description="scanner.description"
       />
     </b-card>
   </div>
@@ -44,7 +45,7 @@ interface ScannerObject {
 interface Data {
   loading: boolean;
   isLookup: boolean;
-  showInformations: boolean;
+  showInformation: boolean;
   scanners: Array<ScannerObject>;
   localData: {
     valid: boolean;
@@ -74,7 +75,7 @@ export default Vue.extend({
     return {
       loading: false,
       isLookup: false,
-      showInformations: false,
+      showInformation: false,
       scanners: [],
       localData: {
         valid: false,
@@ -121,7 +122,7 @@ export default Vue.extend({
           this.getScanners();
           this.isLookup = true;
         } else {
-          this.showInformations = true;
+          this.showInformation = true;
         }
       } catch (error) {
         this.$store.commit("pushError", { message: error });

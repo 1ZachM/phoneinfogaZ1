@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.os.Message
-import android.view.LayoutInflater
 import android.view.View
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -14,8 +13,6 @@ import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.textfield.TextInputEditText
 import com.zachm.phoneinfogaz1.bridge.mobile.Mobile
 import com.zachm.phoneinfogaz1.databinding.ActivityMainBinding
 import java.util.concurrent.Executors
@@ -25,13 +22,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val executor = Executors.newSingleThreadExecutor()
     private var serverUrl: String? = null
+    private var pageLoaded = false
 
     companion object {
         private const val PREFS_NAME = "phoneinfoga_prefs"
-        private const val KEY_NUMVERIFY = "NUMVERIFY_API_KEY"
-        private const val KEY_GOOGLE_API = "GOOGLE_API_KEY"
-        private const val KEY_GOOGLE_CX = "GOOGLECSE_CX"
-        private const val KEY_GOOGLE_MAX = "GOOGLECSE_MAX_RESULTS"
+        private val LEGACY_KEYS = listOf(
+            "NUMVERIFY_API_KEY",
+            "GOOGLE_API_KEY",
+            "GOOGLECSE_CX",
+            "GOOGLECSE_MAX_RESULTS"
+        )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,6 +53,10 @@ class MainActivity : AppCompatActivity() {
     private fun setupToolbar() {
         binding.toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
+                R.id.action_settings -> {
+                    openSettingsMenu()
+                    true
+                }
                 R.id.action_reload -> {
                     if (serverUrl != null) {
                         binding.webView.reload()
@@ -61,16 +65,23 @@ class MainActivity : AppCompatActivity() {
                     }
                     true
                 }
-                R.id.action_settings -> {
-                    showSettingsDialog()
-                    true
-                }
                 R.id.action_open_browser -> {
                     serverUrl?.let { openExternalUrl(Uri.parse(it)) }
                     true
                 }
                 else -> false
             }
+        }
+    }
+
+    private fun openSettingsMenu() {
+        if (pageLoaded) {
+            binding.webView.evaluateJavascript(
+                "window.openPhoneInfogaSettings && window.openPhoneInfogaSettings();",
+                null
+            )
+        } else {
+            Toast.makeText(this, "Engine is still starting…", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -102,6 +113,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
+                pageLoaded = true
                 binding.loadingContainer.visibility = View.GONE
                 binding.errorContainer.visibility = View.GONE
                 binding.webView.visibility = View.VISIBLE
@@ -153,26 +165,34 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    private fun applySavedEnvVars() {
+    private fun initPersistentConfig() {
+        // Migrate any keys saved in SharedPreferences from v2.11.0-z1
         val prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
-        listOf(KEY_NUMVERIFY, KEY_GOOGLE_API, KEY_GOOGLE_CX, KEY_GOOGLE_MAX).forEach { key ->
+        LEGACY_KEYS.forEach { key ->
             val value = prefs.getString(key, "") ?: ""
-            try {
-                Mobile.setEnv(key, value)
-            } catch (_: Exception) {
-                // Ignore unset errors
+            if (value.isNotBlank()) {
+                try {
+                    Mobile.setEnv(key, value)
+                } catch (_: Exception) {
+                }
             }
+        }
+        // Load persistent settings.json from app-private filesDir (overrides legacy prefs if present)
+        try {
+            Mobile.setConfigDir(filesDir.absolutePath)
+        } catch (_: Exception) {
         }
     }
 
     private fun startEmbeddedServer() {
+        pageLoaded = false
         binding.loadingContainer.visibility = View.VISIBLE
         binding.errorContainer.visibility = View.GONE
         binding.webView.visibility = View.GONE
 
         executor.execute {
             try {
-                applySavedEnvVars()
+                initPersistentConfig()
                 val url = Mobile.startServer(5000L)
                 val version = Mobile.version()
                 runOnUiThread {
@@ -188,55 +208,6 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-    }
-
-    private fun showSettingsDialog() {
-        val view = LayoutInflater.from(this).inflate(R.layout.dialog_settings, null)
-        val inputNumverify = view.findViewById<TextInputEditText>(R.id.inputNumverifyKey)
-        val inputGoogleApi = view.findViewById<TextInputEditText>(R.id.inputGoogleApiKey)
-        val inputGoogleCx = view.findViewById<TextInputEditText>(R.id.inputGoogleCseCx)
-        val inputGoogleMax = view.findViewById<TextInputEditText>(R.id.inputGoogleCseMaxResults)
-
-        val prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
-        inputNumverify.setText(prefs.getString(KEY_NUMVERIFY, ""))
-        inputGoogleApi.setText(prefs.getString(KEY_GOOGLE_API, ""))
-        inputGoogleCx.setText(prefs.getString(KEY_GOOGLE_CX, ""))
-        inputGoogleMax.setText(prefs.getString(KEY_GOOGLE_MAX, ""))
-
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.settings_title)
-            .setView(view)
-            .setPositiveButton("Save") { _, _ ->
-                val numverify = inputNumverify.text?.toString()?.trim() ?: ""
-                val googleApi = inputGoogleApi.text?.toString()?.trim() ?: ""
-                val googleCx = inputGoogleCx.text?.toString()?.trim() ?: ""
-                val googleMax = inputGoogleMax.text?.toString()?.trim() ?: ""
-
-                prefs.edit()
-                    .putString(KEY_NUMVERIFY, numverify)
-                    .putString(KEY_GOOGLE_API, googleApi)
-                    .putString(KEY_GOOGLE_CX, googleCx)
-                    .putString(KEY_GOOGLE_MAX, googleMax)
-                    .apply()
-
-                executor.execute {
-                    try {
-                        Mobile.setEnv(KEY_NUMVERIFY, numverify)
-                        Mobile.setEnv(KEY_GOOGLE_API, googleApi)
-                        Mobile.setEnv(KEY_GOOGLE_CX, googleCx)
-                        Mobile.setEnv(KEY_GOOGLE_MAX, googleMax)
-                        runOnUiThread {
-                            Toast.makeText(this, R.string.settings_saved, Toast.LENGTH_SHORT).show()
-                        }
-                    } catch (e: Exception) {
-                        runOnUiThread {
-                            Toast.makeText(this, "Error applying keys: ${e.message}", Toast.LENGTH_LONG).show()
-                        }
-                    }
-                }
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
     }
 
     private fun isLocalServerUri(uri: Uri): Boolean {

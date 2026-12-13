@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path/filepath"
 	"sync"
 	"time"
 
@@ -22,8 +23,18 @@ var (
 	serverURL  string
 )
 
+// SetConfigDir sets the directory used to persist API key settings across restarts
+// and loads any previously saved API keys into the process environment.
+func SetConfigDir(dir string) error {
+	if dir == "" {
+		return nil
+	}
+	return handlers.SetSettingsFile(filepath.Join(dir, "settings.json"))
+}
+
 // SetEnv sets or clears an environment variable used by PhoneInfoga scanners
-// (e.g., NUMVERIFY_API_KEY, GOOGLE_API_KEY, GOOGLECSE_CX, GOOGLECSE_MAX_RESULTS).
+// (e.g., NUMVERIFY_API_KEY, NUMLOOKUPAPI_KEY, VERIPHONE_API_KEY, IPQS_API_KEY,
+// ABSTRACT_API_KEY, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, GOOGLE_API_KEY, GOOGLECSE_CX).
 func SetEnv(key, value string) error {
 	if value == "" {
 		return os.Unsetenv(key)

@@ -11,8 +11,8 @@ android {
         applicationId = "com.zachm.phoneinfogaz1"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "2.11.0-z1"
+        versionCode = 2
+        versionName = "2.11.1-z1"
     }
 
     signingConfigs {

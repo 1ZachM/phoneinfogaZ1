@@ -27,7 +27,9 @@ func (s *Server) registerRoutes() {
 		POST("/numbers", api.WrapHandler(handlers.AddNumber)).
 		POST("/scanners/:scanner/dryrun", api.WrapHandler(handlers.DryRunScanner)).
 		POST("/scanners/:scanner/run", api.WrapHandler(handlers.RunScanner)).
-		GET("/scanners", api.WrapHandler(handlers.GetAllScanners))
+		GET("/scanners", api.WrapHandler(handlers.GetAllScanners)).
+		GET("/settings", api.WrapHandler(handlers.GetSettings)).
+		POST("/settings", api.WrapHandler(handlers.UpdateSettings))
 }
 
 func (s *Server) Routes() gin.RoutesInfo {
