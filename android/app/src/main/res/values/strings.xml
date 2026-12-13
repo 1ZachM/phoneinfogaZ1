@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">PhoneInfoga Z1</string>
+    <string name="starting_engine">Starting PhoneInfoga engine…</string>
+    <string name="action_reload">Reload</string>
+    <string name="action_settings">API Keys</string>
+    <string name="action_open_browser">Open in Browser</string>
+    <string name="settings_title">Scanner API Keys</string>
+    <string name="settings_saved">API keys saved and applied</string>
+    <string name="retry">Retry</string>
+</resources>
