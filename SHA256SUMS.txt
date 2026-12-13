@@ -1,2 +1,4 @@
 82a931c48f24aa243fd83dca95bb8436d16a34d9dacfc9435051a98bd9fa1895  phoneinfogaZ1-v2.11.0-arm64-release.apk
 55fbba0a88c3ff15a9f772245fda23a8fec68df70e18007a1d31822949fd7079  phoneinfogaZ1-v2.11.0-universal-release.apk
+34988de29a7c031ac24ac8cbe001789bda6d0944f827898c5da93c3a1ac493b0  phoneinfogaZ1-v2.11.1-arm64-release.apk
+0cbcaf1d99231797f2cc96f35297d6420a5e4c39034c52aa2ea3e3e1c2bc2e9c  phoneinfogaZ1-v2.11.1-universal-release.apk
