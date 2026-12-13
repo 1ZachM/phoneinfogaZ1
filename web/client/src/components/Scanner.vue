@@ -1,8 +1,8 @@
 <template>
-  <b-container class="mb-3 pb-3 border-bottom">
+  <b-container class="mb-3 pb-3 border-bottom scanner-row">
     <b-row align-h="between" align-v="center" class="px-1">
       <div class="text-left mr-2" style="flex: 1; min-width: 180px">
-        <h5 class="mb-0 font-weight-bold">{{ displayName }}</h5>
+        <h5 class="mb-0 font-weight-bold scanner-title">{{ displayName }}</h5>
         <small v-if="description" class="text-muted">{{ description }}</small>
       </div>
       <div class="d-flex align-items-center mt-2 mt-sm-0">
@@ -43,10 +43,10 @@
         <div>
           <b-button
             v-if="dryrunError"
-            v-b-modal.settings-modal
+            @click="$root.$emit('open-settings-tab', 'apikeys')"
             variant="dark"
             size="sm"
-            >Open Settings</b-button
+            >Set API Key</b-button
           >
           <b-button v-else @click="runScan" variant="danger" size="sm"
             >Retry</b-button
@@ -68,7 +68,7 @@
               :href="link.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-sm btn-outline-primary mr-2 mb-2"
+              class="btn btn-sm btn-outline-primary osint-link-btn mr-2 mb-2"
             >
               {{ link.label }} ↗
             </a>

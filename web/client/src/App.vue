@@ -76,27 +76,17 @@
 
     <SettingsModal />
 
-    <b-navbar
-      toggleable="lg"
-      type="light"
-      variant="light"
-      fixed="bottom"
+    <footer
       v-if="version !== ''"
+      class="text-center text-muted small py-3 mt-4 border-top"
     >
-      <b-container>
-        <b-navbar-nav class="ml-auto">
-          <b-collapse id="nav-collapse" is-nav>
-            <b-navbar-nav>
-              <b-nav-item
-                href="https://github.com/1ZachM/phoneinfogaZ1/releases"
-                target="_blank"
-                >{{ config.appName }} {{ version }}</b-nav-item
-              >
-            </b-navbar-nav>
-          </b-collapse>
-        </b-navbar-nav>
-      </b-container>
-    </b-navbar>
+      <a
+        href="https://github.com/1ZachM/phoneinfogaZ1/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ config.appName }} {{ version }}</a
+      >
+    </footer>
     <script
       v-if="isDemo"
       type="application/javascript"
@@ -113,6 +103,7 @@ import { mapState } from "vuex";
 import config from "@/config";
 import axios, { AxiosResponse } from "axios";
 import SettingsModal from "@/components/SettingsModal.vue";
+import { applyStoredAppearance } from "@/utils/appearance";
 
 type HealthResponse = { success: boolean; version: string; demo: boolean };
 
@@ -129,11 +120,11 @@ export default Vue.extend({
     this.isDemo = res.data.demo;
   },
   mounted() {
-    // Allow the Android host toolbar to open the in-app Settings modal directly
-    (window as unknown as Record<string, unknown>).openPhoneInfogaSettings =
-      () => {
-        this.$bvModal.show("settings-modal");
-      };
+    applyStoredAppearance();
+    const win = window as unknown as Record<string, unknown>;
+    win.openPhoneInfogaSettings = () => {
+      this.$bvModal.show("settings-modal");
+    };
   },
 });
 </script>

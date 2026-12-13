@@ -1,0 +1,490 @@
+:root {
+  --app-accent: #38bdf8;
+  --app-accent-rgb: 56, 189, 248;
+  --app-accent-contrast: #0b0f19;
+  --app-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --app-font-weight: 400;
+  --app-heading-weight: 600;
+
+  /* Light defaults */
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-surface-alt: #f1f5f9;
+  --app-border: #cbd5e1;
+  --app-text: #0f172a;
+  --app-text-muted: #475569;
+  --app-navbar-bg: #1e293b;
+  --app-input-bg: #ffffff;
+  --app-input-text: #0f172a;
+}
+
+:root[data-theme="dark"] {
+  --app-bg: #0f172a;
+  --app-surface: #1e293b;
+  --app-surface-alt: #162033;
+  --app-border: #334155;
+  --app-text: #f1f5f9;
+  --app-text-muted: #94a3b8;
+  --app-navbar-bg: #0b1220;
+  --app-input-bg: #0f172a;
+  --app-input-text: #f8fafc;
+}
+
+:root[data-theme="oled"] {
+  --app-bg: #000000;
+  --app-surface: #070707;
+  --app-surface-alt: #0f0f0f;
+  --app-border: #222222;
+  --app-text: #f8fafc;
+  --app-text-muted: #a1a1aa;
+  --app-navbar-bg: #000000;
+  --app-input-bg: #050505;
+  --app-input-text: #ffffff;
+}
+
+:root[data-theme="terminal"] {
+  --app-bg: #000000;
+  --app-surface: #060b07;
+  --app-surface-alt: #0a140d;
+  --app-border: #1e3a24;
+  --app-text: #d8ffe2;
+  --app-text-muted: #6ee7b7;
+  --app-navbar-bg: #030804;
+  --app-input-bg: #030905;
+  --app-input-text: #39ff14;
+
+  /* Multi-color ANSI Terminal palette */
+  --term-green: #39ff14;
+  --term-cyan: #00f5d4;
+  --term-magenta: #ff4ecd;
+  --term-amber: #ffb703;
+  --term-blue: #38bdf8;
+  --term-red: #ff595e;
+  --term-purple: #c084fc;
+}
+
+html,
+body {
+  background-color: var(--app-bg) !important;
+  color: var(--app-text) !important;
+  font-family: var(--app-font-family) !important;
+  font-weight: var(--app-font-weight) !important;
+  min-height: 100%;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+#app {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--app-font-family);
+  font-weight: var(--app-font-weight);
+  padding-bottom: 36px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-weight-bold,
+.card-header {
+  font-weight: var(--app-heading-weight) !important;
+}
+
+p,
+span,
+label,
+a,
+button,
+input,
+select,
+.btn,
+.form-control,
+.list-group-item {
+  font-family: var(--app-font-family) !important;
+  font-weight: var(--app-font-weight) !important;
+}
+
+.btn,
+.badge,
+.nav-link.active {
+  font-weight: var(--app-heading-weight) !important;
+}
+
+/* Navbar */
+.navbar.bg-dark {
+  background-color: var(--app-navbar-bg) !important;
+  border-bottom: 1px solid var(--app-border);
+}
+
+/* Cards & List Groups */
+.card {
+  background-color: var(--app-surface) !important;
+  border-color: var(--app-border) !important;
+  color: var(--app-text) !important;
+}
+
+.card-header {
+  background-color: var(--app-surface-alt) !important;
+  border-bottom-color: var(--app-border) !important;
+  color: var(--app-accent) !important;
+}
+
+.list-group-item {
+  background-color: var(--app-surface) !important;
+  border-color: var(--app-border) !important;
+  color: var(--app-text) !important;
+}
+
+.border-bottom {
+  border-bottom-color: var(--app-border) !important;
+}
+
+.text-muted {
+  color: var(--app-text-muted) !important;
+}
+
+a {
+  color: var(--app-accent);
+}
+
+a:hover {
+  color: var(--app-accent);
+  opacity: 0.85;
+}
+
+/* Accent-aware Buttons */
+.btn-dark,
+.btn-primary {
+  background-color: var(--app-accent) !important;
+  border-color: var(--app-accent) !important;
+  color: var(--app-accent-contrast) !important;
+}
+
+.btn-outline-info,
+.btn-outline-primary,
+.btn-outline-dark {
+  color: var(--app-accent) !important;
+  border-color: var(--app-accent) !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-info:hover,
+.btn-outline-primary:hover,
+.btn-outline-dark:hover {
+  background-color: rgba(var(--app-accent-rgb), 0.16) !important;
+  color: var(--app-accent) !important;
+}
+
+/* Forms & Inputs */
+.form-control,
+.custom-select {
+  background-color: var(--app-input-bg) !important;
+  color: var(--app-input-text) !important;
+  border-color: var(--app-border) !important;
+}
+
+.form-control:focus,
+.custom-select:focus {
+  border-color: var(--app-accent) !important;
+  box-shadow: 0 0 0 0.2rem rgba(var(--app-accent-rgb), 0.25) !important;
+}
+
+.form-control::placeholder {
+  color: var(--app-text-muted) !important;
+  opacity: 0.75;
+}
+
+/* Modals — ensure buttons sit comfortably above Android bottom navigation chin */
+.modal-dialog {
+  margin: 0.75rem auto 2.5rem auto !important;
+}
+
+.modal-dialog-scrollable {
+  max-height: calc(100% - 3rem) !important;
+}
+
+.modal-dialog-scrollable .modal-content {
+  max-height: calc(100vh - 3.5rem) !important;
+}
+
+.modal-content {
+  background-color: var(--app-surface) !important;
+  color: var(--app-text) !important;
+  border: 1px solid var(--app-border) !important;
+  border-radius: 12px !important;
+}
+
+.modal-header {
+  background-color: var(--app-surface-alt) !important;
+  border-bottom-color: var(--app-border) !important;
+  color: var(--app-text) !important;
+}
+
+.modal-header .close {
+  color: var(--app-text) !important;
+  text-shadow: none !important;
+  opacity: 0.85;
+}
+
+.modal-footer {
+  background-color: var(--app-surface-alt) !important;
+  border-top-color: var(--app-border) !important;
+  padding: 0.85rem 1rem 1.25rem 1rem !important;
+}
+
+/* Tabs inside Settings */
+.nav-tabs {
+  border-bottom-color: var(--app-border) !important;
+}
+
+.nav-tabs .nav-link {
+  color: var(--app-text-muted) !important;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: var(--app-surface) !important;
+  border-color: var(--app-border) var(--app-border) var(--app-surface) !important;
+  color: var(--app-accent) !important;
+}
+
+/* VuePhoneNumberInput dark / OLED / terminal compatibility */
+.vue-phone-number-input .country-selector__input,
+.vue-phone-number-input .input-tel__input {
+  background-color: var(--app-input-bg) !important;
+  color: var(--app-input-text) !important;
+  border-color: var(--app-border) !important;
+}
+
+.vue-phone-number-input .country-selector__label,
+.vue-phone-number-input .input-tel__label {
+  color: var(--app-text-muted) !important;
+}
+
+.vue-phone-number-input .country-selector__toggle__arrow {
+  color: var(--app-accent) !important;
+}
+
+.vue-phone-number-input .country-selector__list {
+  background-color: var(--app-surface) !important;
+  border: 1px solid var(--app-border) !important;
+  color: var(--app-text) !important;
+}
+
+.vue-phone-number-input .country-selector__list__item {
+  color: var(--app-text) !important;
+  background-color: var(--app-surface) !important;
+}
+
+.vue-phone-number-input .country-selector__list__item:hover,
+.vue-phone-number-input .country-selector__list__item.keyboard-selected {
+  background-color: var(--app-surface-alt) !important;
+}
+
+.vue-phone-number-input .country-selector__list__item.selected {
+  background-color: rgba(var(--app-accent-rgb), 0.25) !important;
+  color: var(--app-accent) !important;
+}
+
+/* vue-json-viewer theme compatibility */
+.jv-container.jv-light {
+  background-color: var(--app-surface-alt) !important;
+  color: var(--app-text) !important;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+}
+
+:root[data-theme="dark"] .jv-container .jv-key,
+:root[data-theme="oled"] .jv-container .jv-key {
+  color: var(--app-accent) !important;
+}
+
+:root[data-theme="dark"] .jv-container .jv-item.jv-string,
+:root[data-theme="oled"] .jv-container .jv-item.jv-string {
+  color: #86efac !important;
+}
+
+:root[data-theme="dark"] .jv-container .jv-item.jv-number,
+:root[data-theme="oled"] .jv-container .jv-item.jv-number {
+  color: #fbbf24 !important;
+}
+
+:root[data-theme="dark"] .jv-container .jv-item.jv-boolean,
+:root[data-theme="oled"] .jv-container .jv-item.jv-boolean {
+  color: #f472b6 !important;
+}
+
+:root[data-theme="dark"] .jv-container .jv-item.jv-object,
+:root[data-theme="dark"] .jv-container .jv-item.jv-array,
+:root[data-theme="oled"] .jv-container .jv-item.jv-object,
+:root[data-theme="oled"] .jv-container .jv-item.jv-array {
+  color: #cbd5e1 !important;
+}
+
+/* Alerts in dark / OLED / terminal */
+:root[data-theme="dark"] .alert-warning,
+:root[data-theme="oled"] .alert-warning,
+:root[data-theme="terminal"] .alert-warning {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  color: #fde68a !important;
+}
+
+:root[data-theme="dark"] .alert-danger,
+:root[data-theme="oled"] .alert-danger,
+:root[data-theme="terminal"] .alert-danger {
+  background-color: rgba(239, 68, 68, 0.16) !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+  color: #fca5a5 !important;
+}
+
+:root[data-theme="dark"] .alert-success,
+:root[data-theme="oled"] .alert-success,
+:root[data-theme="terminal"] .alert-success {
+  background-color: rgba(34, 197, 94, 0.16) !important;
+  border-color: rgba(34, 197, 94, 0.5) !important;
+  color: #86efac !important;
+}
+
+/* ===================================================================
+   MULTI-COLOR TERMINAL THEME (ANSI 256-color hacker console style)
+   =================================================================== */
+:root[data-theme="terminal"] .navbar.bg-dark {
+  border-bottom: 1px solid var(--term-green) !important;
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.18);
+}
+
+:root[data-theme="terminal"] .navbar-brand {
+  color: var(--term-green) !important;
+  text-shadow: 0 0 6px rgba(57, 255, 20, 0.45);
+}
+
+:root[data-theme="terminal"] .card {
+  border: 1px solid rgba(0, 245, 212, 0.38) !important;
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.08);
+}
+
+:root[data-theme="terminal"] .card-header {
+  color: var(--term-cyan) !important;
+  border-bottom: 1px dashed rgba(0, 245, 212, 0.4) !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="terminal"] .card-header::before {
+  content: "$ ";
+  color: var(--term-green);
+}
+
+:root[data-theme="terminal"] .list-group-item h5,
+:root[data-theme="terminal"] .list-group-item h6 {
+  color: var(--term-amber) !important;
+}
+
+:root[data-theme="terminal"] .list-group-item p {
+  color: var(--term-cyan) !important;
+}
+
+:root[data-theme="terminal"] .list-group-item:nth-child(3n + 1) h6 {
+  color: var(--term-green) !important;
+}
+
+:root[data-theme="terminal"] .list-group-item:nth-child(3n + 2) h6 {
+  color: var(--term-amber) !important;
+}
+
+:root[data-theme="terminal"] .list-group-item:nth-child(3n + 3) h6 {
+  color: var(--term-magenta) !important;
+}
+
+:root[data-theme="terminal"] .scanner-title {
+  color: var(--term-green) !important;
+}
+
+:root[data-theme="terminal"] .scanner-row:nth-child(3n + 2) .scanner-title {
+  color: var(--term-cyan) !important;
+}
+
+:root[data-theme="terminal"] .scanner-row:nth-child(3n + 3) .scanner-title {
+  color: var(--term-magenta) !important;
+}
+
+:root[data-theme="terminal"] .osint-link-btn:nth-child(4n + 1) {
+  color: var(--term-green) !important;
+  border-color: var(--term-green) !important;
+}
+
+:root[data-theme="terminal"] .osint-link-btn:nth-child(4n + 2) {
+  color: var(--term-cyan) !important;
+  border-color: var(--term-cyan) !important;
+}
+
+:root[data-theme="terminal"] .osint-link-btn:nth-child(4n + 3) {
+  color: var(--term-amber) !important;
+  border-color: var(--term-amber) !important;
+}
+
+:root[data-theme="terminal"] .osint-link-btn:nth-child(4n + 4) {
+  color: var(--term-magenta) !important;
+  border-color: var(--term-magenta) !important;
+}
+
+:root[data-theme="terminal"] .jv-container.jv-light {
+  background-color: #030804 !important;
+  border-color: rgba(57, 255, 20, 0.35) !important;
+}
+
+:root[data-theme="terminal"] .jv-container .jv-key {
+  color: var(--term-cyan) !important;
+}
+
+:root[data-theme="terminal"] .jv-container .jv-item.jv-string {
+  color: var(--term-green) !important;
+}
+
+:root[data-theme="terminal"] .jv-container .jv-item.jv-number {
+  color: var(--term-amber) !important;
+}
+
+:root[data-theme="terminal"] .jv-container .jv-item.jv-boolean {
+  color: var(--term-magenta) !important;
+}
+
+:root[data-theme="terminal"] .jv-container .jv-item.jv-object,
+:root[data-theme="terminal"] .jv-container .jv-item.jv-array {
+  color: var(--term-purple) !important;
+}
+
+:root[data-theme="terminal"] .modal-content {
+  border: 1px solid var(--term-green) !important;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.22);
+}
+
+:root[data-theme="terminal"] .modal-title {
+  color: var(--term-green) !important;
+}
+
+:root[data-theme="terminal"] .modal-title::before {
+  content: ">_ ";
+  color: var(--term-cyan);
+}
+
+/* Color swatch buttons */
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  margin: 0 6px 6px 0;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.color-swatch.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--app-accent);
+  transform: scale(1.12);
+}
